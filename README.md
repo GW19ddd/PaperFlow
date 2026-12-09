@@ -7,7 +7,7 @@
 <br>
 <br>
 
-# 🌿 PaperFlow · PDF 翻译工作台 v1.0.0
+# 🌿 PaperFlow · PDF 翻译工作台 v1.0.6
 
 ### 开箱即用的 PDF 学术翻译神器 🚀
 
@@ -18,7 +18,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10/11-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/GW19ddd/PaperFlow/releases)
 [![macOS](https://img.shields.io/badge/macOS-13.0+-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/GW19ddd/PaperFlow/releases)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=flat-square)](https://github.com/GW19ddd/PaperFlow/releases)
+[![Version](https://img.shields.io/badge/Version-1.0.6-blue?style=flat-square)](https://github.com/GW19ddd/PaperFlow/releases)
 
 <br>
 
@@ -144,10 +144,10 @@
 
 | 平台 | 下载 | 大小 | 启动方式 |
 |------|------|------|---------|
-| 🪟 Windows | [Releases → `paperflow-desktop-win-v1.0.1.zip`](https://github.com/GW19ddd/PaperFlow/releases/latest) | ~373MB | 解压 → 双击 `paperflow.exe` |
+| 🪟 Windows | [`paperflow-desktop-win-v1.0.6.zip`](https://github.com/GW19ddd/PaperFlow/releases/download/v1.0.6/paperflow-desktop-win-v1.0.6.zip) | ~373MB | 解压 → 双击 `paperflow.exe` |
 | 🍎 macOS | [Releases 页面 → `paperflow-desktop-mac-v1.0.0.zip`](https://github.com/GW19ddd/PaperFlow/releases/latest) | ~228MB | 解压 → 双击 `paperflow.app` |
 
-> 🍎 macOS 包尚未随 v1.0.0 发布，上传后会同步出现在 [Releases 页面](https://github.com/GW19ddd/PaperFlow/releases/latest)。
+> 🍎 macOS 包尚未随 v1.0.6 发布，上传后会同步出现在 [Releases 页面](https://github.com/GW19ddd/PaperFlow/releases/latest)。
 > 🔌 同时提供 [`paperflow-connector-v1.0.5.xpi`](https://github.com/GW19ddd/PaperFlow/releases/download/v1.0.5/paperflow-connector-v1.0.5.xpi)（Zotero 插件，装了才能在 Zotero 里右键翻译）。
 
 ### 🖱️ 第二步：启动
@@ -285,6 +285,14 @@
 ---
 
 ## 📋 更新日志
+
+### v1.0.6（2026-12-09）
+
+- 🖥️ **可视化翻译队列**：一行一个 PDF，实时显示 等待 / 翻译中 / 阻塞 / 已完成 / 已跳过 / 失败；多选拖入都会列出
+- 🧠 **跳过已翻译与中文 PDF**：插件端按译文命名、附件标题、条目语言初筛；桌面端读 PDF 正文复核（多页采样、逐页判定、结果缓存）
+- 📚 **参考文献页内截断**：标题上方照常翻译，标题下方保持原文，条目编号 / 上标 / DOI 不变
+- 🪟 **无边框窗口修复**：边缘命中改物理像素，拖动不再误触发缩放；高分屏最大尺寸换算修正
+- 🔌 **配套 Zotero 插件 v1.0.5**：多选批量翻译 + PDF 勾选框、中文误判修复、自动跳过筛选
 
 ### v1.0.0（2026-09-23）— 首个正式发布版本
 
