@@ -369,12 +369,28 @@ def main():
                     if not file_path or not os.path.isfile(file_path):
                         log(f"[cli] file invalid: {file_path}")
                         continue
+                    # 读 PDF 正文判断语言：已是中文的直接跳过，不翻译
+                    try:
+                        from pdf2zh.gui_pyqt5 import detect_pdf_language
+                        lang = detect_pdf_language(file_path)
+                    except Exception:
+                        lang = None
+                    if lang == "简体中文":
+                        log(f"[cli] 跳过已是中文的 PDF（正文检测）: {file_path}")
+                        if hasattr(window, "_add_queue_item"):
+                            try:
+                                window._add_queue_item(
+                                    file_path, "已跳过", "PDF 正文检测为简体中文，未翻译")
+                            except Exception:
+                                pass
+                        continue
                     added.append(file_path)
                     if hasattr(window, "batch_files") and file_path not in window.batch_files:
                         window.batch_files.append(file_path)
-                        if hasattr(window, "file_list_widget"):
+                        # 走统一的队列方法，带状态行（此前这里漏改成了纯文本 item）
+                        if hasattr(window, "_add_queue_item"):
                             try:
-                                window.file_list_widget.addItem(os.path.basename(file_path))
+                                window._add_queue_item(file_path)
                             except Exception:
                                 pass
                     if hasattr(window, "current_file") and not window.current_file:
