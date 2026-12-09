@@ -67,7 +67,7 @@
             tag.style.cssText = "margin-left: 10px; font-size: 11px; font-weight: 700; color: #FA8C16;";
             tag.setAttribute("tooltiptext", item.skipReason === "translated"
               ? "检测到同名译文文件或译文附件，默认跳过"
-              : "条目语言或文件名显示为中文，默认跳过");
+              : (item.skipDetail || "疑似中文 PDF，默认跳过"));
             row.appendChild(tag);
           }
           list.appendChild(row);

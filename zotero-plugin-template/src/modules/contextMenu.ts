@@ -18,6 +18,8 @@ export interface PdfInfo extends PaperFlowLaunchInfo {
   sourceTitle?: string;
   /** 已翻译 / 已是中文 —— 弹窗里默认不勾选并标注 */
   skipReason?: "translated" | "chinese";
+  /** 判据说明，弹窗 tooltip 里显示，方便发现误判来源 */
+  skipDetail?: string;
 }
 
 const TRANSLATED_SUFFIXES = ["-mono", "-dual", "-side_by_side", "-translated"];
@@ -30,6 +32,18 @@ function isTranslatedName(nameOrPath: string): boolean {
 function isChineseLanguage(value: string): boolean {
   const s = String(value || "").trim().toLowerCase();
   return /^(zh|chi|zho|cmn|chinese|中文|汉语)/.test(s) || /中文|汉语|简体中文|繁体中文/.test(s);
+}
+
+/**
+ * 判断文件名是否"实质性"中文。
+ * Zotero 自动生成的名字常是「Shin 等 - 2024 - English Title.pdf」，
+ * 只因一个「等」字就把英文论文判成中文 —— 这里要求至少 3 个汉字且占比超过 15%。
+ */
+function hasSubstantialChinese(name: string): boolean {
+  const s = String(name || "").replace(/等(?=\s*[-—–])/g, "");
+  const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (s.match(/[A-Za-z]/g) || []).length;
+  return cjk >= 3 && cjk / Math.max(1, cjk + latin) > 0.15;
 }
 
 async function hasTranslatedSibling(path: string): Promise<boolean> {
@@ -70,10 +84,17 @@ async function pdfInfoFromAttachment(att: any, parent: any): Promise<PdfInfo | n
     info.skipReason = "translated";
     return info;
   }
-  // 条目元数据标了中文，文件名是中文也当作中文 PDF
+  // 条目 language 字段是中文；但若文件名明显是英文标题，多半是元数据填错，不跳过
   const lang = parent && parent.getField ? String(parent.getField("language") || "") : "";
-  if (isChineseLanguage(lang) || /[\u4e00-\u9fff]/.test(filename)) {
+  const nameLooksEnglish = (filename.match(/[A-Za-z]/g) || []).length >= 20;
+  if (isChineseLanguage(lang) && !nameLooksEnglish) {
     info.skipReason = "chinese";
+    info.skipDetail = `条目 language 字段为「${lang}」`;
+    return info;
+  }
+  if (hasSubstantialChinese(filename)) {
+    info.skipReason = "chinese";
+    info.skipDetail = "文件名中文字符占多数";
     return info;
   }
   // 同目录已有 -mono/-dual/-side_by_side 译文文件
@@ -171,6 +192,7 @@ async function pickPdfsToTranslate(infos: PdfInfo[]): Promise<PdfInfo[]> {
       String(info.path || "").replace(/\\/g, "/").split("/").pop() ||
       info.path,
     skipReason: info.skipReason || "",
+    skipDetail: info.skipDetail || "",
     checked: !info.skipReason,
   }));
   const data: any = {
